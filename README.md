@@ -1,60 +1,62 @@
-# Flutter 从入门到项目实践 - 代码清单
+# Flutter from Basics to Practice - Code Listings
 
-## 关于本书
+English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [Deutsch](README.de.md) | [Español](README.es.md)
 
-《Flutter 从入门到项目实践》是一本锚定当前稳定口径写作、面向工程化实战的 Flutter 跨端开发教程书：基于 Flutter 3.4x stable + Dart 3，覆盖 Material 3 默认主题、Impeller 默认渲染引擎、records/patterns 等代际特性，正面填补中文 Flutter 内容约 3-4 年的版本真空。全书以「一切皆 Widget + 约束下行布局 + UI=f(state)」为核心心智模型，从 Dart 前置补课起步，走到状态管理、导航、网络与测试的工程化主线，最终在两个冻结 tag 的真实案例仓上完成 Android/Web 双端项目实践收官。正文不钉具体补丁号，版本口径以案例仓冻结 pubspec 实测为准，版本漂移记入附录说明。
+## About This Book
 
-全书 32 章四卷：卷一基础篇——建立 Flutter 的心智模型（环境搭建、Widget 模型、Material 3、列表渲染），卷二进阶篇——生命周期、布局原理与组件设计（约束下行、异步并发、动画与性能控制），卷三综合能力篇——路由、数据、状态与质量保障（go_router、dio、Riverpod 与四方案选型决策、三层测试与 CI 门禁），卷四项目实战篇——从跨端工程到两个真实可跑项目（平台通道、构建发布、后端联调、旧版迁移，交付实验室管理系统与 SaaS 多租户多应用身份平台两个 Flutter 客户端）。你有任意一门编程语言的基础语法、会用命令行即可开读；Android/iOS 原生工程师可从第 20 章跨端方案对比切入，前端/后端工程师可从第 13、15 章切入。
+Flutter from Basics to Practice is a Flutter cross-platform development tutorial anchored to the current stable baseline and aimed at engineering practice: built on Flutter 3.4x stable + Dart 3, it covers generational features such as the Material 3 default theme, the Impeller default rendering engine, and records/patterns, directly filling the roughly 3-4-year version vacuum in Chinese-language Flutter content. The whole book uses "everything is a Widget + constraints go down + UI = f(state)" as its core mental model, starting with preparatory Dart lessons and moving to the engineering mainline of state management, navigation, networking, and testing, before finishing with Android/Web dual-client project practice on two real case repositories with frozen tags. The main text does not pin specific patch numbers; the version baseline follows the actual measurements of the frozen pubspec in the case repositories, and version drift is documented in the appendix.
 
-## 本书特点
+The book has 32 chapters in four volumes: Volume 1, Foundations, builds the mental model of Flutter (environment setup, the Widget model, Material 3, list rendering); Volume 2, Advanced, covers lifecycle, layout principles, and component design (constraints go down, async concurrency, animation, and performance control); Volume 3, Comprehensive Skills, covers routing, data, state, and quality assurance (go_router, dio, Riverpod and the four-option selection decision, three-layer testing, and CI gates); and Volume 4, Project Practice, moves from cross-platform engineering to two real runnable projects (platform channels, build and release, backend integration, legacy migration, delivering two Flutter clients: the laboratory management system and the SaaS multi-tenant multi-app identity platform). Basic syntax in any programming language and command-line familiarity are all you need to start reading; native Android/iOS engineers can enter at the cross-platform option comparison in Chapter 20, and frontend/backend engineers can enter at Chapters 13 and 15.
 
-**第一，版本基线锁定，代码可运行。** 全书示例基于 Flutter 3.4x stable + Dart 3 编写并实测，版本口径以配套仓库的锁定记录为准；Material 3、Impeller、records/patterns 等代际特性全部纳入正文——学到的代码在当前 SDK 上跑得起来，不是历史教材。
+## What Makes This Book Different
 
-**第二，双真实案例仓贯穿，终点不是示范小工具。** 卷四 8 章案例实战落在两个冻结 tag、测试全绿的企业级仓上：实验室管理系统客户端（原生登录、401 会话守卫、接样单 CRUD、流程引擎七阶段）与 SaaS 多租户多应用身份平台客户端（多租户、RBAC 授权链、OAuth 应用集成、CI 回归与生产发布），按 README 启动即可在 Android/Web 双端跑通，无需第三方 API Key。
+**First, a locked version baseline and runnable code.** Every example is written and tested against Flutter 3.4x stable + Dart 3, with the version baseline taken from the lock records in the companion repositories; generational features such as Material 3, Impeller, and records/patterns are all covered in the main text—the code you learn runs on the current SDK; this is not a historical textbook.
 
-**第三，决策导向：每处选型都有依据。** 状态管理 setState/InheritedWidget/Riverpod/Bloc 四方案同题共答，产出一张含 AI 友好度新维度的选型决策表；Flutter/React Native/KMP 跨端方案对比同样实测产出——「在什么场景选什么方案」是全书反复训练的判断力。
+**Second, two real case repositories run through the book, and the destination is not a toy demo.** The 8 case-study chapters in Volume 4 land on two enterprise-grade repositories with frozen tags and all-green tests: the laboratory management system client (native login, 401 session guard, sample intake order CRUD, seven-stage process engine) and the SaaS multi-tenant multi-app identity platform client (multi-tenancy, RBAC authorization chain, OAuth app integration, CI regression, and production release). Follow the README to start and it runs on both Android and Web without any third-party API key.
 
-**第四，一码多端全链路。** Android/iOS/Web 多平台差异、平台通道、flavors 多环境、l10n 国际化、签名发布与 CI 部署一站式覆盖；案例仓的「CI 回归 → Web release → Docker 静态容器 → VPS 部署」生产链路在书中完整呈现。
+**Third, decision-oriented: every technology choice has a rationale.** The four state-management options—setState, InheritedWidget, Riverpod, and Bloc—answer the same problem side by side, producing a selection decision table that includes a new AI-friendliness dimension; the Flutter/React Native/KMP cross-platform comparison is also produced from hands-on tests—"which option in which scenario" is the judgment trained repeatedly throughout the book.
 
-**第五，每章交付物导向，教学故意失败。** 学完一章的检验标准，是该章的可运行成果你是否独立做出来了；高频事故（无 key 状态错位、忘记 dispose 的内存泄漏、组件销毁后的异步竞态）设专门「故意失败」环节——先亲手复现，再亲手修复，坑踩在书里就不踩在你的项目里。
+**Fourth, one codebase, multiple platforms, end to end.** Multi-platform differences across Android/iOS/Web, platform channels, multi-environment flavors, l10n internationalization, signed releases, and CI deployment are covered in one place; the case repositories' production chain—"CI regression → Web release → Docker static container → VPS deployment"—is presented in full in the book.
 
-**第六，契约驱动的企业级前后端链路。** TypeSpec 契约 → dart-dio 生成客户端 → token 注入拦截器 → 401 会话守卫——这条真实联调链路完整呈现在第 22 章与两个案例仓中，与后端仓同源对齐，是市面 Flutter 教程极少覆盖的工程化深水区。
+**Fifth, every chapter is deliverable-oriented, with deliberate failures built into the teaching.** The test for having finished a chapter is whether you built that chapter's runnable result on your own; for high-frequency accidents (missing-key state mismatch, memory leaks from forgetting dispose, async races after widget disposal), dedicated "deliberate failure" segments let you reproduce the issue by hand first and then fix it by hand—step into the pit in the book so you don't step into it in your project.
 
-## 案例仓库
+**Sixth, a contract-driven enterprise frontend-backend pipeline.** TypeSpec contract → dart-dio generated client → token-injection interceptor → 401 session guard—this real integration chain is presented in full in Chapter 22 and both case repositories, aligned with the same backend repositories; it is the deep engineering water rarely covered by Flutter tutorials on the market.
 
-| 仓库名 | 说明 |
+## Case Repositories
+
+| Repository | Description |
 | :--- | :--- |
-| lab-management-system-flutter @ v0.2.1-20261011 | 建筑工程实验室管理系统的 Flutter 客户端（Web 开发端口 5208），第 24-27 章贯穿项目：原生登录与 401 会话守卫、接样单业务 CRUD、流程引擎七阶段、测试与交付 |
-| saas-identity-platform-flutter @ v0.2.2-20261010 | SaaS 多租户多应用身份平台的 Flutter 客户端（Web 开发端口 5108），第 28-31 章贯穿项目：SaaS 架构与多租户、角色与菜单授权、成员管理与应用集成、联调验收与生产发布 |
+| lab-management-system-flutter @ v0.2.1-20261011 | Flutter client for the construction engineering laboratory management system (Web dev port 5208), the project running through Chapters 24-27: native login and 401 session guard, sample intake order CRUD, seven-stage process engine, testing, and delivery |
+| saas-identity-platform-flutter @ v0.2.2-20261010 | Flutter client for the SaaS multi-tenant multi-app identity platform (Web dev port 5108), the project running through Chapters 28-31: SaaS architecture and multi-tenancy, role and menu authorization, member management and app integration, integration acceptance, and production release |
 
-> 配套案例仓库为独立可跑的真实工程，均以冻结 tag 发布、与书稿章节锚定，clone 后切到对应 tag 即可按章跟跑；仓库地址随本书配书资源公布。
+> The companion case repositories are real, standalone runnable projects, all published under frozen tags and anchored to the book's chapters; after cloning, check out the corresponding tag and follow along chapter by chapter; the repository URLs are announced with the book's companion resources.
 
-## 代码清单说明
+## About the Code Listings
 
-本书所有代码清单均收录于本目录，对应书稿中「代码清单 N-M」标题块。
+All code listings in the book are collected in this directory, corresponding to the "代码清单 N-M" (Listing N-M) caption blocks in the manuscript.
 
-### 运行环境
+### Environment
 
 ```bash
-# Flutter SDK 安装与自检（全书实测锚定 Flutter 3.47.6 stable + Dart 3.13.5，第 2 章含环境搭建专节）
-flutter doctor    # 目标：全绿
+# Flutter SDK installation and self-check (all measurements in the book are anchored to Flutter 3.47.6 stable + Dart 3.13.5; Chapter 2 includes a dedicated environment-setup section)
+flutter doctor    # Target: all green
 flutter --version
 git --version
-# 目标平台：Android + Web（编辑器 Android Studio / VS Code 任一，Web 端需 Chrome）
-# 中国大陆网络可设置镜像 PUB_HOSTED_URL / FLUTTER_STORAGE_BASE_URL（设置方法见案例仓 README）
-# 案例卷（第 24-31 章）：克隆双案例仓库后切到冻结 tag（仓库地址随本书配书资源公布）
-git checkout v0.2.1-20261011   # lab-management-system-flutter（第 24-27 章）
-git checkout v0.2.2-20261010   # saas-identity-platform-flutter（第 28-31 章）
-flutter create --platforms=android,web .   # 生成平台目录（每仓一次）
+# Target platforms: Android + Web (either Android Studio or VS Code as editor; the Web side requires Chrome)
+# In mainland China, mirrors can be configured via PUB_HOSTED_URL / FLUTTER_STORAGE_BASE_URL (see the case repository README for setup)
+# Case-study volumes (Chapters 24-31): clone both case repositories, then check out the frozen tags (repository URLs are announced with the book's companion resources)
+git checkout v0.2.1-20261011   # lab-management-system-flutter (Chapters 24-27)
+git checkout v0.2.2-20261010   # saas-identity-platform-flutter (Chapters 28-31)
+flutter create --platforms=android,web .   # Generate platform directories (once per repository)
 flutter pub get
-flutter run -d chrome --web-port 5208      # saas-identity-platform-flutter 为 --web-port 5108
-# 与后端联调的 API 地址经 --dart-define=API_BASE_URL=... 传入，逐章说明见卷四
+flutter run -d chrome --web-port 5208      # Use --web-port 5108 for saas-identity-platform-flutter
+# The API base URL for backend integration is passed via --dart-define=API_BASE_URL=...; see Volume 4 for chapter-by-chapter details
 ```
 
-### 目录结构
+### Directory Structure
 
 ```
 src/
-├── 代码清单1-* … 代码清单31-*   # 第 1-31 章，共 161 个清单文件（命名「代码清单N-M_ 描述.扩展名」）
-└── extracted_code_manifest.json   # 全部清单索引（title/lang/chapter_file/line/extracted_file/source）
+├── 代码清单1-* … 代码清单31-*   # Chapters 1-31, 161 listing files in total (named 代码清单N-M_ 描述.扩展名)
+└── extracted_code_manifest.json   # Index of all listings (title/lang/chapter_file/line/extracted_file/source)
 ```
